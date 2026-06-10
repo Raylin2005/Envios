@@ -1,0 +1,15 @@
+﻿using Envios.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Envios.Services
+{
+    public class CalculadoraNacional: Envio, IcalculadoraEnvio
+    {
+        public decimal CalcularCosto(Envio envio)
+        {
+            return envio.peso * 75;
+        }
+    }
+}

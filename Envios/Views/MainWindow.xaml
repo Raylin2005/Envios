@@ -1,0 +1,35 @@
+﻿<Window x:Class="Envios.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Envios"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <StackPanel Margin="20">
+
+        <!-- Peso -->
+        <TextBlock Text="Peso"/>
+
+        <TextBox Text="{Binding Peso, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!-- Tipo de envío -->
+        <TextBlock Text="Tipo de envío" Margin="0,10,0,0"/>
+
+        <ComboBox ItemsSource="{Binding TiposEnvio}"
+          SelectedItem="{Binding TipoSeleccionado}" />
+
+        <!-- Botón calcular -->
+        <Button Content="Calcular"
+                Command="{Binding CalcularCommand}"
+                Margin="0,15,0,0"/>
+
+        <!-- Resultado -->
+        <TextBlock Text="Costo:" Margin="0,10,0,0"/>
+
+        <TextBlock Text="{Binding CostoResultado}"
+                   FontSize="18"
+                   FontWeight="Bold"/>
+
+    </StackPanel>
+</Window>
